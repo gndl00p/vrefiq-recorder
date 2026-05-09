@@ -1,0 +1,40 @@
+#!/bin/sh
+# postinst — runs after vrefiq-recorder is installed.
+# Detects USB WiFi dongle presence and configures Setup A (preferred) or
+# falls back to Setup B/C with a warning.
+
+set -e
+
+case "$1" in
+    configure)
+        mkdir -p /var/lib/vrefiq/flights
+        chown -R root:root /var/lib/vrefiq
+        chmod 0750 /var/lib/vrefiq
+
+        mkdir -p /etc/vrefiq
+        chmod 0750 /etc/vrefiq
+
+        # Detect a second wlan adapter. wlan0 is reserved for the Stratux AP.
+        if ip link show wlan1 >/dev/null 2>&1; then
+            echo "vrefiq-recorder: wlan1 detected — Setup A (recommended)."
+        else
+            echo "vrefiq-recorder: no wlan1 detected."
+            echo "  Recommended: add a USB WiFi dongle (e.g., Edimax EW-7811Un)."
+            echo "  Install will fall back to Setup B (wlan0 dual AP+STA)."
+            echo "  See: https://github.com/gndl00p/vrefiq-recorder#wifi-auto-sync"
+        fi
+
+        systemctl daemon-reload
+        # systemctl enable vrefiq-recorder.service   # enable once unit shipped
+        ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+
+    *)
+        echo "postinst called with unknown argument: $1" >&2
+        exit 1
+        ;;
+esac
+
+exit 0

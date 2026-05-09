@@ -1,0 +1,16 @@
+Source: vrefiq-recorder
+Section: net
+Priority: optional
+Maintainer: Philip Robb <philip@teamrobb.com>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.22~)
+Standards-Version: 4.6.2
+Homepage: https://github.com/gndl00p/vrefiq-recorder
+
+Package: vrefiq-recorder
+Architecture: armhf arm64
+Depends: ${misc:Depends}, wpasupplicant, ca-certificates
+Recommends: stratux
+Description: VrefIQ flight recorder for Stratux
+ Captures Stratux GDL90 broadcasts during flight and auto-uploads them to
+ VrefIQ for post-flight debrief. Detects flight start/end automatically and
+ syncs files when the Pi joins a known WiFi network.

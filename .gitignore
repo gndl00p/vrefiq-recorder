@@ -1,0 +1,25 @@
+# Build output
+bin/
+dist/
+*.deb
+*.tar.gz
+
+# Go
+*.test
+*.out
+coverage.txt
+
+# Local data
+flights/
+*.gdl90
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Env / secrets
+.env
+*.pem
+*.key
+device.token
